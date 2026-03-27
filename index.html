@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Nexus - Assinatura Digital</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+
+    tailwind.config = {
+
+      theme: {
+
+        extend: {
+
+          colors: {
+
+            'nexus-purple': '#8b5cf6',
+
+            'nexus-dark': '#0f172a',
+
+          }
+
+        }
+
+      }
+
+    }
+
+  </script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+
+  <style>
+
+    /* Estilos básicos para o funcionamento das abas */
+
+    .page-content { display: none; }
+
+    .page-content.active { display: block; }
+
+      #page-login.page-content.active {
+      display: flex;
+}
+
+    .hidden-screen { display: none !important; }
+
+    .tab-content { display: none; }
+
+    .tab-content.active { display: block; }
+
+    .nav-link { border-bottom: 2px solid transparent; }
+
+    .nav-link.active { border-bottom-color: #8b5cf6; color: #8b5cf6; }
+
+    .laft-login-image{
+      width: 35vw;
+    }
+
+    
+
+    /* Efeitos de fundo para o login */
+
+    .blob {
+
+      position: absolute;
+
+      filter: blur(80px);
+
+      z-index: 0;
+
+      opacity: 0.6;
+
+    }
+
+  </style>
+
+</head>
+
+
+
+<body class="bg-[#f4f7fa] text-[#343434] font-sans min-h-screen">
+
+
+<main id="page-login" class="page-content active min-h-screen flex items-center justify-center p-6 bg-nexus-dark relative overflow-hidden">
+  
+    <div class="blob bg-purple-600 w-96 h-96 rounded-full top-[-10%] left-[-10%]"></div>
+
+    <div class="blob bg-pink-600 w-96 h-96 rounded-full bottom-[-10%] right-[-10%] opacity-40"></div>
+
+
+
+    <div class="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl shadow-2xl flex w-full max-w-5xl overflow-hidden z-10">
+
+      
+
+      <div class="w-full lg:w-1/2 p-12 lg:p-16 flex flex-col justify-center relative">
+
+        <div class="flex items-center space-x-3 mb-8">
+
+          <div class="bg-gradient-to-tr from-purple-500 to-pink-500 w-12 h-12 rounded-xl flex items-center justify-center shadow-lg">
+
+            <span class="text-white font-black text-2xl">N</span>
+
+          </div>
+
+          <span class="font-bold text-3xl tracking-tighter text-white">Nexus</span>
+
+        </div>
+
+
+
+        <h1 class="text-3xl font-black mb-2 text-white tracking-tight">Bem-vindo de volta</h1>
+
+        <p class="text-gray-400 text-sm mb-10">Acesse sua plataforma de gestão de documentos.</p>
+
+
+
+        <form class="space-y-6" id="login-form">
+
+          <div>
+
+            <label class="block text-[10px] font-bold text-gray-400 uppercase mb-2 tracking-wider">E-mail Corporativo</label>
+
+            <input type="email" id="email" required placeholder="seu@email.com" class="w-full bg-black/20 border border-gray-600 rounded-xl px-4 py-3 text-sm focus:border-purple-400 focus:ring-1 focus:ring-purple-400 outline-none text-white font-medium transition-all placeholder-gray-600">
+
+          </div>
+
+
+
+          <div>
+
+            <label class="block text-[10px] font-bold text-gray-400 uppercase mb-2 tracking-wider">Senha</label>
+
+            <input type="password" id="password" required placeholder="••••••••" class="w-full bg-black/20 border border-gray-600 rounded-xl px-4 py-3 text-sm focus:border-purple-400 focus:ring-1 focus:ring-purple-400 outline-none text-white font-medium transition-all placeholder-gray-600">
+
+          </div>
+
+
+
+          <button type="submit" class="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white py-4 rounded-xl text-sm font-black uppercase tracking-widest shadow-lg shadow-purple-900/50 transition-transform transform hover:-translate-y-1">
+
+            Acessar Plataforma
+
+          </button>
+
+        </form>
+
+      </div>
+
+
+
+      <div class="w-1/2 hidden lg:flex flex-col justify-center items-center bg-black/30 border-l border-white/10">
+
+        <i class="fa-solid fa-shield-halved text-8xl text-purple-400 mb-6 drop-shadow-[0_0_25px_rgba(168,85,247,0.4)]"></i>
+
+        <h3 class="font-black text-2xl text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-300 tracking-widest uppercase">Nexus Assinatura Digital</h3>
+
+        <img src="assinatura.svg" class="laft-login-image" alt="animação assinatura"
+
+      </div>
+
+    </div>
+
+  </main>
+
+
+
+  <div id="page-internal" class="page-content h-full">
+
+    <header class="bg-white border-b border-gray-200 px-8 py-4 flex justify-between items-center sticky top-0 z-50">
+
+      <div class="flex items-center space-x-10">
+
+        <div class="flex items-center space-x-3">
+
+          <div class="bg-nexus-purple w-10 h-10 rounded-lg flex items-center justify-center shadow-lg">
+
+            <span class="text-white font-black text-xl">N</span>
+
+          </div>
+
+          <span class="font-bold text-2xl tracking-tighter text-nexus-dark">Nexus</span>
+
+        </div>
+
+
+
+        <nav class="flex space-x-8 text-sm font-bold uppercase tracking-widest text-gray-400">
+
+          <button data-tab="inicio" id="btn-inicio" class="nav-link active pb-1 hover:text-nexus-purple transition-colors">Início</button>
+
+          <button data-tab="configurar" id="btn-configurar" class="nav-link pb-1 hover:text-nexus-purple transition-colors">Novo Envio</button>
+
+          <button data-tab="assinatura" id="btn-assinatura" class="nav-link pb-1 hover:text-nexus-purple transition-colors">Minha Assinatura</button>
+          
+
+        </nav>
+
+      </div>
+
+
+
+      <div class="flex items-center space-x-4">
+
+        <div id="user-avatar" class="w-10 h-10 bg-nexus-dark text-white rounded-full flex items-center justify-center font-bold">U</div>
+
+        <button id="logout-btn" class="text-gray-400 hover:text-red-500 transition-colors">
+
+          <i class="fa-solid fa-right-from-bracket"></i>
+
+        </button>
+
+      </div>
+
+    </header>
+
+
+
+    <main class="max-w-6xl mx-auto p-8 h-[calc(100vh-80px)] overflow-y-auto">
+
+      
+
+      <div id="tab-inicio" class="tab-content active space-y-12">
+
+        
+
+        <div>
+
+          <div class="mb-6">
+
+            <h1 class="text-3xl font-black text-nexus-dark">Meus Documentos Salvos</h1>
+
+            <p class="text-sm text-gray-500 font-medium">Histórico de documentos processados no site.</p>
+
+          </div>
+
+
+
+          <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+
+            <table class="w-full text-left text-sm">
+
+              <thead class="bg-gray-50 border-b border-gray-100 text-[#343434] uppercase text-[10px] font-black">
+
+                <tr>
+
+                  <th class="px-6 py-5">Nome do Documento</th>
+
+                  <th class="px-6 py-5">Status Nexus</th>
+
+                  <th class="px-6 py-5">Data de Salvamento</th>
+
+                </tr>
+
+              </thead>
+
+              <tbody id="lista-documentos-salvos" class="divide-y divide-gray-50">
+
+                <tr class="hover:bg-gray-50 transition-colors" id="linha-vazia">
+
+                  <td colspan="3" class="px-6 py-8 text-center text-gray-400 font-medium">Nenhum documento salvo ainda.</td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </div>
+
+
+
+        <div>
+
+          <div class="mb-6 border-l-4 border-nexus-purple pl-4">
+
+            <h2 class="text-2xl font-black text-nexus-dark uppercase tracking-tight">Eletromecânica</h2>
+
+            <p class="text-sm text-gray-500 font-medium">Relação de alunos matriculados no curso.</p>
+
+          </div>
+
+
+
+          <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+
+            <table class="w-full text-left text-sm">
+
+              <thead class="bg-nexus-dark border-b border-gray-100 text-white uppercase text-[10px] font-black">
+
+                <tr>
+
+                  <th class="px-6 py-4">ID</th>
+
+                  <th class="px-6 py-4">Nome do Aluno</th>
+
+                  <th class="px-6 py-4">Situação</th>
+
+                </tr>
+
+              </thead>
+
+              <tbody class="divide-y divide-gray-50">
+
+                <tr class="hover:bg-gray-50"><td class="px-6 py-3 font-mono text-xs text-gray-400">001</td><td class="px-6 py-3 font-bold text-nexus-dark">Alice </td><td class="px-6 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-[10px] font-black">MATRICULADO</span></td></tr>
+
+                <tr class="hover:bg-gray-50"><td class="px-6 py-3 font-mono text-xs text-gray-400">002</td><td class="px-6 py-3 font-bold text-nexus-dark">Ana</td><td class="px-6 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-[10px] font-black">MATRICULADO</span></td></tr>
+
+                <tr class="hover:bg-gray-50"><td class="px-6 py-3 font-mono text-xs text-gray-400">003</td><td class="px-6 py-3 font-bold text-nexus-dark">Allana</td><td class="px-6 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-[10px] font-black">MATRICULADO</span></td></tr>
+
+                <tr class="hover:bg-gray-50"><td class="px-6 py-3 font-mono text-xs text-gray-400">003</td><td class="px-6 py-3 font-bold text-nexus-dark">Barbara</td><td class="px-6 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-[10px] font-black">MATRICULADO</span></td></tr>
+
+                <tr class="hover:bg-gray-50"><td class="px-6 py-3 font-mono text-xs text-gray-400">004</td><td class="px-6 py-3 font-bold text-nexus-dark">Danubia</td><td class="px-6 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-[10px] font-black">MATRICULADO</span></td></tr>
+
+                <tr class="hover:bg-gray-50"><td class="px-6 py-3 font-mono text-xs text-gray-400">005</td><td class="px-6 py-3 font-bold text-nexus-dark">Enely Costa</td><td class="px-6 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-[10px] font-black">MATRICULADO</span></td></tr>
+
+                <tr class="hover:bg-gray-50"><td class="px-6 py-3 font-mono text-xs text-gray-400">006</td><td class="px-6 py-3 font-bold text-nexus-dark">Fernanda</td><td class="px-6 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-[10px] font-black">MATRICULADO</span></td></tr>
+
+                <tr class="hover:bg-gray-50"><td class="px-6 py-3 font-mono text-xs text-gray-400">007</td><td class="px-6 py-3 font-bold text-nexus-dark">Gustavo</td><td class="px-6 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-[10px] font-black">MATRICULADO</span></td></tr>
+
+                <tr class="hover:bg-gray-50"><td class="px-6 py-3 font-mono text-xs text-gray-400">008</td><td class="px-6 py-3 font-bold text-nexus-dark">Gizele</td><td class="px-6 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-[10px] font-black">MATRICULADO</span></td></tr>
+
+                <tr class="hover:bg-gray-50"><td class="px-6 py-3 font-mono text-xs text-gray-400">009</td><td class="px-6 py-3 font-bold text-nexus-dark">Heitor</td><td class="px-6 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-[10px] font-black">MATRICULADO</span></td></tr>
+
+                <tr class="hover:bg-gray-50"><td class="px-6 py-3 font-mono text-xs text-gray-400">010</td><td class="px-6 py-3 font-bold text-nexus-dark">Huiara</td><td class="px-6 py-3"><span class="bg-green-100 text-green-700 px-2 py-1 rounded text-[10px] font-black">MATRICULADO</span></td></tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+      <div id="tab-configurar" class="tab-content space-y-8">
+        <div class="p-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div>
+                <label class="block text-[10px] font-black text-nexus-purple uppercase mb-2">Nome Completo</label>
+                <input type="text" value="Heitor" class="w-full border-b-2 border-gray-100 py-2 text-sm focus:border-nexus-purple outline-none font-bold bg-transparent transition-colors">
+              </div>
+
+              <div>
+                <label class="block text-[10px] font-black text-nexus-purple uppercase mb-2">Salvar com que nome</label>
+                <input type="text" id="nome-salvamento" placeholder="Ex: Contrato de Prestação de Serviços" class="w-full border-b-2 border-gray-100 py-2 text-sm focus:border-nexus-purple outline-none font-bold bg-transparent transition-colors">
+              </div>
+
+              <div class="md:col-span-2">
+                <label class="block text-[10px] font-black text-nexus-purple uppercase mb-2">E-mail do Destinatário (Para envio pós-assinatura)</label>
+                <div class="relative">
+                  <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+                    <i class="fa-solid fa-paper-plane text-xs"></i>
+                  </span>
+                  <input type="email" id="email-destinatario" placeholder="exemplo@destino.com" class="w-full border-b-2 border-gray-100 pl-10 py-2 text-sm focus:border-nexus-purple outline-none font-bold bg-transparent transition-colors">
+                </div>
+                <p class="text-[9px] text-gray-400 mt-1 uppercase font-bold">O documento será enviado automaticamente após o salvamento.</p>
+              </div>
+            </div>
+
+            <div class="mt-10 flex justify-center">
+              <button id="process-btn" class="bg-nexus-purple text-white px-16 py-4 rounded-xl text-sm font-black shadow-xl hover:-translate-y-1 transition-transform uppercase tracking-widest">
+               Enviar
+              </button>
+            </div>
+          </div>
+
+        <div>
+
+          <h1 class="text-3xl font-black text-nexus-dark uppercase italic">Novo Envio</h1>
+
+          <p class="text-sm text-gray-500 font-medium">Carregue o documento, assine e salve no sistema.</p>
+
+        </div>
+
+
+
+        <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
+
+          <label for="doc-upload" class="flex flex-col items-center justify-center bg-gray-50 border-2 border-dashed border-gray-200 rounded-xl p-10 cursor-pointer hover:border-nexus-purple hover:bg-gray-100 transition-colors group">
+
+            <i class="fa-solid fa-file-arrow-up text-4xl text-gray-300 mb-4 group-hover:text-nexus-purple transition-colors"></i>
+
+            <p class="text-sm text-gray-400 mb-2 font-bold uppercase group-hover:text-nexus-dark transition-colors">Arraste a imagem ou clique aqui</p>
+
+            <input type="file" id="doc-upload" class="hidden" accept="image/*">
+
+          </label>
+
+
+
+          <div id="preview-actions-area" class="hidden mt-6 border-t pt-6">
+
+            <div class="flex flex-wrap gap-4 mb-4 justify-center">
+
+            
+              <button id="sign-btn" class="bg-nexus-purple text-white px-4 py-2 rounded-lg text-xs font-bold hover:opacity-90 transition-opacity">
+
+                <i class="fa-solid fa-pen-nib mr-2"></i>ASSINAR AGORA
+
+              </button>
+
+            </div>
+
+
+
+            <div id="signed-actions" class="hidden signed-actions mb-4 text-center">
+
+              <button id="download-signed-btn" class="bg-green-600 text-white px-5 py-3 rounded-lg text-xs font-bold hover:bg-green-700 transition-colors shadow-lg">
+
+                <i class="fa-solid fa-file-circle-check mr-2"></i>BAIXAR DOCUMENTO ASSINADO
+
+              </button>
+
+            </div>
+
+
+
+            <div class="bg-gray-100 rounded-xl p-4 flex justify-center border overflow-auto relative">
+
+              <div id="preview-wrapper" class="relative">
+
+                <img id="main-doc-preview" src="" alt="Pré-visualização do documento" class="max-w-full">
+
+                <img id="signature-overlay" src="" class="hidden absolute cursor-move" style="z-index: 10;" alt="Assinatura aplicada">
+
+              </div>
+
+            </div>
+
+            <p class="text-center text-xs text-gray-400 mt-3 font-medium">Depois de aplicar, arraste a assinatura para posicionar corretamente.</p>
+
+          </div>
+
+        </div>
+
+
+
+        <div class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
+
+          <div class="p-5 border-b border-gray-50 bg-gray-50/50">
+
+           
+
+          </div>
+
+
+
+          <div class="p-8">
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+              <div>
+
+               
+
+                <input type="text" value="Menos desculpas, mais progresso.." class="w-full border-b-2 border-gray-100 py-2 text-sm focus:border-nexus-purple outline-none font-bold bg-transparent transition-colors">
+
+              </div>
+
+
+
+              <div>
+
+                
+
+               
+              </div>
+
+            </div>
+
+
+
+            <div class="mt-10 flex justify-center">
+
+             
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+      <div id="tab-assinatura" class="tab-content space-y-8">
+
+        <div class="bg-white p-10 rounded-2xl shadow-xl border border-gray-100">
+
+          <div class="mb-8 flex justify-between items-center">
+
+            <div>
+
+              <h2 class="text-3xl font-black text-nexus-dark uppercase italic">Cadastro de Assinatura</h2>
+
+              <p class="text-sm text-gray-400 font-bold">Desenhe seu padrão manuscrito oficial.</p>
+
+            </div>
+
+            <button id="clear-signature-btn" class="text-xs font-black text-red-500 uppercase hover:underline">
+
+              Limpar Quadro
+
+            </button>
+            
+
+          </div>
+
+
+
+          <div class="relative rounded-2xl overflow-hidden border-2 border-nexus-dark">
+
+            <canvas id="canvas-assinatura" width="800" height="280" class="w-full h-64 bg-gray-50 cursor-crosshair"></canvas>
+
+          </div>
+
+
+
+          <div class="mt-10 flex justify-center">
+
+            <button id="save-drawn-signature-btn" class="bg-nexus-dark text-white px-16 py-4 rounded-xl font-black shadow-xl hover:bg-black transition-all uppercase tracking-widest hover:-translate-y-1">
+
+              Cadastrar Manuscrito
+
+            </button>
+
+          </div>
+
+        </div>
+
+
+
+        
+
+          
+
+         
+
+
+         
+
+
+
+          
+
+  
+
+          </button>
+
+        </div>
+
+      </div>
+
+
+
+    </main>
+
+  </div>
+
+
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
